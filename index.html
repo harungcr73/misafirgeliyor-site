@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misafir Geliyor! | Dağınıklığı sakla, kapıyı aç</title>
+<meta name="description" content="Zil çaldı, kaynana kapıda, ev savaş alanı! Eşyaları dolaba, halının altına, koltuğun altına sakla. 30 bölüm, 5 meraklı misafir. Tarayıcıda hemen dene.">
+<meta name="theme-color" content="#f6d9a8">
+<link rel="canonical" href="https://misafirgeliyor.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Misafir Geliyor!">
+<meta property="og:description" content="Zil çaldı, kaynana kapıda, ev savaş alanı! Dağınıklığı sakla. Sitede hemen oynayabilirsin.">
+<meta property="og:image" content="https://misafirgeliyor.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:url" content="https://misafirgeliyor.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/russo-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Misafir Geliyor!","alternateName":["Guests Are Coming!","Guests Are Coming: Hide It!"],"description":"Misafir gelmeden dağınıklığı dolaba, halının ve koltuğun altına sakladığın komik fizik oyunu: 30 bölüm, 5 misafir, 7 dolap türü.","genre":["Casual","Puzzle","Physics"],"gamePlatform":["iOS","Android"],"applicationCategory":"Game","playMode":"SinglePlayer","inLanguage":["tr","en","es","pt","fr","de","ru","ar","hi","id","zh","ja"],"image":"https://misafirgeliyor.vercel.app/assets/img/og.jpg","url":"https://misafirgeliyor.vercel.app/","author":{"@type":"Organization","name":"CyberWeb Studio"},"publisher":{"@type":"Organization","name":"CyberWeb Studio"}}
+</script>
+</head>
+<body>
+<main>
+<section class="hero" id="top" aria-labelledby="t-hero">
+  <canvas id="oda" role="img" aria-label="Oynanabilir oda: dağınık eşyalar, halı, koltuk ve sağda açık bir dolap"></canvas>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="40" height="40"><span data-en="Guests Are Coming!">Misafir Geliyor!</span></a>
+    <nav class="nav-links" aria-label="Bölümler">
+      <a href="#misafirler" data-en="The guests">Misafirler</a>
+      <a href="#dolaplar" data-en="The cupboards">Dolaplar</a>
+      <a href="#oyun" data-en="The game">Oyun</a>
+    </nav>
+    <button class="chip" id="sessiz" type="button" aria-pressed="false" data-en="Mute">Sesi kapat</button>
+    <button class="chip" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b>/EN</button>
+  </header>
+  <div class="lead-in">
+    <h1 id="t-hero" data-en="The doorbell rang. Hide everything!">Zil çaldı. Her şeyi sakla!</h1>
+    <p data-en="Drag the mess into the cupboard, slide flat things under the rug, then push the door shut. The clock starts when you grab something.">Eşyaları dolaba sürükle, yassıları halının altına sok, sonra kapağı iterek kapat. Bir şeye dokununca süre başlar.</p>
+  </div>
+  <div class="hud"><strong id="sayac"></strong><span id="kalan"></span><div id="suphe" class="bar" hidden><i></i></div></div>
+  <button class="btn green" id="ac" type="button" data-en="Open the door" hidden>Kapıyı aç</button>
+  <button class="btn tea" id="cay" type="button" data-en="Offer tea on green!" hidden>Yeşilde çay ikram et!</button>
+  <div class="sonuc" id="sonuc" role="status" hidden>
+    <div class="stars" id="yildiz"></div>
+    <h2 id="sonuc-t"></h2><p id="sonuc-p"></p>
+    <div class="row"><button class="btn" id="ileri" type="button"></button><button class="btn line" id="tekrar" type="button" data-en="Try again">Baştan dene</button><a class="btn" id="indir-hero" href="#indir" data-en="27 more levels in the game" hidden>Oyunda 27 bölüm daha var</a></div>
+  </div>
+</section>
+<div class="kapida">
+  <div class="wrap">
+    <p><span data-en="At the door:">Kapıda:</span> <b id="kim"></b>. <span id="ipucu"></span></p>
+    <div class="row" role="group" aria-label="Misafir seç">
+      <button type="button" data-lv aria-pressed="true" data-en="Hacer">Hacer</button><button type="button" data-lv aria-pressed="false" data-en="Hilmi">Hilmi</button><button type="button" data-lv aria-pressed="false" data-en="Müzeyyen">Müzeyyen</button>
+    </div>
+  </div>
+</div>
+
+<section class="room yatak" id="misafirler" aria-labelledby="t-kisi">
+  <div class="wrap">
+    <h2 id="t-kisi" data-en="Five guests, five kinds of nosy">Beş misafir, beş ayrı merak</h2>
+    <p class="lead" data-en="Tap one to hear what they think of your house. The voices are in Turkish, with subtitles.">Birine dokun, evin hakkında ne düşündüğünü söylesin.</p>
+  </div>
+  <p class="laf" id="laf" role="status" data-en="Go on, tap one of them.">Hadi, birine dokun.</p>
+  <div class="koridor" id="kisiler"></div>
+</section>
+
+<section class="room mutfak" id="dolaplar" aria-labelledby="t-dolap">
+  <div class="wrap ikili">
+    <div>
+      <h2 id="t-dolap" data-en="How much can you cram in?">Kaç eşya tıkıştırırsın?</h2>
+      <p class="lead" data-en="Every cupboard has its own limit. Pick one, keep stuffing, stop before it bursts.">Her dolabın sınırı başka. Birini seç, tıkıştır, patlamadan dur.</p>
+      <div class="secim" id="dolap-sec" role="group" aria-label="Dolap seç"></div>
+      <p class="huy" id="huy"></p>
+      <div class="row"><button class="btn" id="tik" type="button" data-en="Stuff one more">Bir tane daha tıkıştır</button><button class="btn line" id="bosalt" type="button" data-en="Empty it">Boşalt</button></div>
+      <p class="skor" id="skor" role="status"></p>
+    </div>
+    <canvas id="dolap" role="img" aria-label="Seçtiğin dolap"></canvas>
+  </div>
+</section>
+
+<section class="room koy" id="oyun" aria-labelledby="t-oyun">
+  <div class="wrap">
+    <h2 id="t-oyun" data-en="Will they open the cupboard?">Dolabı açacak mı, açmayacak mı?</h2>
+    <p class="lead" data-en="The hand reaches for the handle, the room goes quiet. Offer tea on green and you are saved. Miss it and they look inside.">El kulpa uzanır, oda sessizleşir. Yeşilde çay ikram edersen kurtulursun, kaçırırsan içine bakar.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Oyundan görüntüler"></div>
+  <div class="wrap uc">
+    <div><h3 data-en="30 levels">30 bölüm</h3><p data-en="Less time, narrower cupboards, a cat that digs things out from the rug, and power cuts.">Süre kısalır, dolap daralır, kedi halının altından eşya çıkarır, elektrik kesilir.</p></div>
+    <div><h3 data-en="Guest of the Day">Günün Misafiri</h3><p data-en="Everyone gets the same house each day. Send your result to the family group.">Her gün herkese aynı ev çıkar. Sonucunu aile grubuna yolla.</p></div>
+    <div><h3 data-en="Endless Guests">Sonsuz Misafir</h3><p data-en="One leaves, the next one rings. See how many you can fool.">Biri gider, öbürü zile basar. Kaçını atlatabileceğine bak.</p></div>
+  </div>
+</section>
+
+<section class="son" id="indir" aria-labelledby="t-son">
+  <div class="wrap">
+    <picture id="logo"><img src="assets/img/logo_tr.webp" alt="Misafir Geliyor!" width="450" height="272" loading="lazy"></picture>
+    <div>
+      <h2 id="t-son" data-en="Coming soon to your phone">Yakında telefonunda</h2>
+      <p class="lead" data-en="Guests Are Coming! is on its way to the App Store and Google Play. It will be free, with text in 12 languages.">Misafir Geliyor! App Store ve Google Play yolunda. Ücretsiz olacak, yazıları 12 dilde.</p>
+      <a class="btn" href="#top" data-en="Play on this page again">Burada bir daha oyna</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü"><a href="destek/" data-en="Support">Destek</a><a href="gizlilik/" data-en="Privacy">Gizlilik</a></nav></div></footer>
+<script src="js/matter.min.js"></script>
+<script src="js/soz.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/game.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
