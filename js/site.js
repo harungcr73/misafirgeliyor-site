@@ -2,8 +2,8 @@
 (() => {
   "use strict";
   const { P, ITEM, item, guest, CUP, cupBack, cupFront, txt, S } = window.MG, $ = s => document.getElementById(s);
-  let lang; try { lang = localStorage.getItem("mg-lang"); } catch {}
-  if (lang !== "tr" && lang !== "en") lang = (navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+  /* dil adresten gelir: / Türkçe, /en/ İngilizce */
+  const lang = document.documentElement.lang === "en" ? "en" : "tr"; if (lang === "en") try { localStorage.setItem("mg-lang", "en"); } catch {}
   const t = a => a[lang === "en" ? 1 : 0], calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* misafirler */
@@ -72,11 +72,12 @@
     document.querySelectorAll("[data-en]").forEach(e => { if (e.dataset.tr === undefined) e.dataset.tr = e.textContent; e.textContent = lang === "en" ? e.dataset.en : e.dataset.tr; });
     document.querySelectorAll("[data-lang-toggle]").forEach(b => (b.innerHTML = lang === "en" ? "TR/<b>EN</b>" : "<b>TR</b>/EN"));
     kart.forEach(o => { o.b.children[1].textContent = t(o.ad); o.b.children[2].textContent = t(o.huy); }); if (soz) $("laf").textContent = t(soz);
-    $("strip").innerHTML = SH.map((a, i) => `<img src="assets/shots/${lang}_${i + 1}.webp" alt="${t(a)}" width="1100" height="619" loading="lazy">`).join("");
-    const l = $("logo").firstElementChild; l.src = `assets/img/logo_${lang}.webp`; l.alt = lang === "en" ? "Guests Are Coming!" : "Misafir Geliyor!";
-    document.title = lang === "en" ? "Guests Are Coming! | Hide the mess, open the door" : "Misafir Geliyor! | Dağınıklığı sakla, kapıyı aç";
+    $("strip").innerHTML = SH.map((a, i) => `<img src="/assets/shots/${lang}_${i + 1}.webp" alt="${t(a)}" width="1100" height="619" loading="lazy">`).join("");
+    const l = $("logo").firstElementChild; l.src = `/assets/img/logo_${lang}.webp`; l.alt = lang === "en" ? "Guests Are Coming!" : "Misafir Geliyor!";
+    document.title = lang === "en" ? "Guests Are Coming: Hide It! | Hide the mess, open the door" : "Misafir Geliyor! | Dağınıklığı sakla, kapıyı aç";
     yaz(); window.MG_REFRESH && window.MG_REFRESH();
   }
-  document.querySelectorAll("[data-lang-toggle]").forEach(b => (b.onclick = () => { lang = lang === "en" ? "tr" : "en"; try { localStorage.setItem("mg-lang", lang); } catch {} apply(); }));
+  document.querySelectorAll("[data-lang-toggle]").forEach(b => (b.onclick = () => { const y = lang === "en" ? "tr" : "en"; try { localStorage.setItem("mg-lang", y); } catch {} location.href = y === "en" ? "/en/" : "/"; }));
   apply();
+  if (lang === "tr" && !/^tr/i.test(navigator.language || "tr")) document.querySelectorAll("[data-lang-toggle]").forEach(b => { b.textContent = "Read in English"; b.style.background = "#ffd166"; });
 })();

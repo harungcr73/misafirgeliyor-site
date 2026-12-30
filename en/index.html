@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-tr="Misafir Geliyor! | Dağınıklığı sakla, kapıyı aç" data-en="Guests Are Coming: Hide It! | Hide the mess, open the door">Guests Are Coming: Hide It! | Hide the mess, open the door</title>
+<meta name="description" content="The doorbell rings and the house is a mess! Stuff it in the cupboard, under the rug, under the sofa. 30 levels, 5 nosy guests. Try it in your browser.">
+<meta name="theme-color" content="#f6d9a8">
+<link rel="canonical" href="https://misafirgeliyor.vercel.app/en/">
+<link rel="alternate" hreflang="tr" href="https://misafirgeliyor.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://misafirgeliyor.vercel.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://misafirgeliyor.vercel.app/en/">
+<meta name="apple-itunes-app" content="app-id=6852557404">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Guests Are Coming: Hide It!">
+<meta property="og:description" content="The doorbell rang and the house is a mess. Hide everything! Play right on the page.">
+<meta property="og:image" content="https://misafirgeliyor.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:url" content="https://misafirgeliyor.vercel.app/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/russo-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Guests Are Coming: Hide It!","alternateName":["Guests Are Coming!","Misafir Geliyor!"],"description":"A funny physics game where you hide the mess in the cupboard, under the rug and under the sofa before the guests arrive: 30 levels, 5 guests, 7 kinds of cupboard.","genre":["Casual","Puzzle","Physics"],"gamePlatform":["iOS"],"operatingSystem":"iOS","applicationCategory":"GameApplication","installUrl":"https://apps.apple.com/app/id6852557404","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"playMode":"SinglePlayer","inLanguage":["tr","en","es","pt","fr","de","ru","ar","hi","id","zh","ja"],"image":"https://misafirgeliyor.vercel.app/assets/img/og.jpg","url":"https://misafirgeliyor.vercel.app/en/","author":{"@type":"Organization","name":"CyberWeb Studio"},"publisher":{"@type":"Organization","name":"CyberWeb Studio"}}
+</script>
+</head>
+<body>
+<main>
+<section class="hero" id="top" aria-labelledby="t-hero">
+  <canvas id="oda" role="img" aria-label="Oynanabilir oda: dağınık eşyalar, halı, koltuk ve sağda açık bir dolap"></canvas>
+  <header class="nav">
+    <a class="brand" href="#top"><img src="/assets/img/icon.webp" alt="" width="40" height="40"><span data-tr="Misafir Geliyor!" data-en="Guests Are Coming!">Guests Are Coming!</span></a>
+    <nav class="nav-links" aria-label="Bölümler">
+      <a href="#misafirler" data-tr="Misafirler" data-en="The guests">The guests</a>
+      <a href="#dolaplar" data-tr="Dolaplar" data-en="The cupboards">The cupboards</a>
+      <a href="#oyun" data-tr="Oyun" data-en="The game">The game</a>
+    </nav>
+    <button class="chip" id="sessiz" type="button" aria-pressed="false" data-tr="Sesi kapat" data-en="Mute">Mute</button>
+    <button class="chip" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b>/EN</button>
+  </header>
+  <div class="lead-in">
+    <h1 id="t-hero" data-tr="Zil çaldı. Her şeyi sakla!" data-en="The doorbell rang. Hide everything!">The doorbell rang. Hide everything!</h1>
+    <p data-tr="Eşyaları dolaba sürükle, yassıları halının altına sok, sonra kapağı iterek kapat. Bir şeye dokununca süre başlar." data-en="Drag the mess into the cupboard, slide flat things under the rug, then push the door shut. The clock starts when you grab something.">Drag the mess into the cupboard, slide flat things under the rug, then push the door shut. The clock starts when you grab something.</p>
+  </div>
+  <div class="hud"><strong id="sayac"></strong><span id="kalan"></span><div id="suphe" class="bar" hidden><i></i></div></div>
+  <button class="btn green" id="ac" type="button" data-tr="Kapıyı aç" data-en="Open the door" hidden>Open the door</button>
+  <button class="btn tea" id="cay" type="button" data-tr="Yeşilde çay ikram et!" data-en="Offer tea on green!" hidden>Offer tea on green!</button>
+  <div class="sonuc" id="sonuc" role="status" hidden>
+    <div class="stars" id="yildiz"></div>
+    <h2 id="sonuc-t"></h2><p id="sonuc-p"></p>
+    <div class="row"><button class="btn" id="ileri" type="button"></button><button class="btn line" id="tekrar" type="button" data-tr="Baştan dene" data-en="Try again">Try again</button><a class="btn" id="indir-hero" href="#indir" data-tr="Oyunda 27 bölüm daha var" data-en="27 more levels in the game" hidden>27 more levels in the game</a></div>
+  </div>
+</section>
+<div class="kapida">
+  <div class="wrap">
+    <p><span data-tr="Kapıda:" data-en="At the door:">At the door:</span> <b id="kim"></b>. <span id="ipucu"></span></p>
+    <div class="row" role="group" aria-label="Misafir seç">
+      <button type="button" data-lv aria-pressed="true" data-tr="Hacer" data-en="Hacer">Hacer</button><button type="button" data-lv aria-pressed="false" data-tr="Hilmi" data-en="Hilmi">Hilmi</button><button type="button" data-lv aria-pressed="false" data-tr="Müzeyyen" data-en="Müzeyyen">Müzeyyen</button>
+    </div>
+  </div>
+</div>
+
+<section class="room yatak" id="misafirler" aria-labelledby="t-kisi">
+  <div class="wrap">
+    <h2 id="t-kisi" data-tr="Beş misafir, beş ayrı merak" data-en="Five guests, five kinds of nosy">Five guests, five kinds of nosy</h2>
+    <p class="lead" data-tr="Birine dokun, evin hakkında ne düşündüğünü söylesin." data-en="Tap one to hear what they think of your house. The voices are in Turkish, with subtitles.">Tap one to hear what they think of your house. The voices are in Turkish, with subtitles.</p>
+  </div>
+  <p class="laf" id="laf" role="status" data-tr="Hadi, birine dokun." data-en="Go on, tap one of them.">Go on, tap one of them.</p>
+  <div class="koridor" id="kisiler"></div>
+</section>
+
+<section class="room mutfak" id="dolaplar" aria-labelledby="t-dolap">
+  <div class="wrap ikili">
+    <div>
+      <h2 id="t-dolap" data-tr="Kaç eşya tıkıştırırsın?" data-en="How much can you cram in?">How much can you cram in?</h2>
+      <p class="lead" data-tr="Her dolabın sınırı başka. Birini seç, tıkıştır, patlamadan dur." data-en="Every cupboard has its own limit. Pick one, keep stuffing, stop before it bursts.">Every cupboard has its own limit. Pick one, keep stuffing, stop before it bursts.</p>
+      <div class="secim" id="dolap-sec" role="group" aria-label="Dolap seç"></div>
+      <p class="huy" id="huy"></p>
+      <div class="row"><button class="btn" id="tik" type="button" data-tr="Bir tane daha tıkıştır" data-en="Stuff one more">Stuff one more</button><button class="btn line" id="bosalt" type="button" data-tr="Boşalt" data-en="Empty it">Empty it</button></div>
+      <p class="skor" id="skor" role="status"></p>
+    </div>
+    <canvas id="dolap" role="img" aria-label="Seçtiğin dolap"></canvas>
+  </div>
+</section>
+
+<section class="room koy" id="oyun" aria-labelledby="t-oyun">
+  <div class="wrap">
+    <h2 id="t-oyun" data-tr="Dolabı açacak mı, açmayacak mı?" data-en="Will they open the cupboard?">Will they open the cupboard?</h2>
+    <p class="lead" data-tr="El kulpa uzanır, oda sessizleşir. Yeşilde çay ikram edersen kurtulursun, kaçırırsan içine bakar." data-en="The hand reaches for the handle, the room goes quiet. Offer tea on green and you are saved. Miss it and they look inside.">The hand reaches for the handle, the room goes quiet. Offer tea on green and you are saved. Miss it and they look inside.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Oyundan görüntüler"></div>
+  <div class="wrap uc">
+    <div><h3 data-tr="30 bölüm" data-en="30 levels">30 levels</h3><p data-tr="Süre kısalır, dolap daralır, kedi halının altından eşya çıkarır, elektrik kesilir." data-en="Less time, narrower cupboards, a cat that digs things out from the rug, and power cuts.">Less time, narrower cupboards, a cat that digs things out from the rug, and power cuts.</p></div>
+    <div><h3 data-tr="Günün Misafiri" data-en="Guest of the Day">Guest of the Day</h3><p data-tr="Her gün herkese aynı ev çıkar. Sonucunu aile grubuna yolla." data-en="Everyone gets the same house each day. Send your result to the family group.">Everyone gets the same house each day. Send your result to the family group.</p></div>
+    <div><h3 data-tr="Sonsuz Misafir" data-en="Endless Guests">Endless Guests</h3><p data-tr="Biri gider, öbürü zile basar. Kaçını atlatabileceğine bak." data-en="One leaves, the next one rings. See how many you can fool.">One leaves, the next one rings. See how many you can fool.</p></div>
+  </div>
+</section>
+
+<section class="son" id="indir" aria-labelledby="t-son">
+  <div class="wrap">
+    <picture id="logo"><img src="/assets/img/logo_en.webp" alt="Guests Are Coming!" width="450" height="272" loading="lazy"></picture>
+    <div>
+      <h2 id="t-son" data-tr="iPhone'da yayında" data-en="Out now on iPhone">Out now on iPhone</h2>
+      <p class="lead" data-tr="App Store'da ücretsiz, yazıları 12 dilde. Google Play sürümü kapalı testte." data-en="Free on the App Store, with text in 12 languages. The Google Play version is in closed testing.">Free on the App Store, with text in 12 languages. The Google Play version is in closed testing.</p>
+      <div class="row" style="margin-top:1.2rem"><a class="btn" href="https://apps.apple.com/app/id6852557404" rel="noopener" data-tr="App Store'dan indir" data-en="Get it on the App Store">Get it on the App Store</a><a class="btn line" href="#top" data-tr="Burada bir daha oyna" data-en="Play on this page again">Play on this page again</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><span>© 2026 CyberWeb Studio</span><nav aria-label="Alt menü"><a href="/destek/" data-tr="Destek" data-en="Support">Support</a><a href="/gizlilik/" data-tr="Gizlilik" data-en="Privacy">Privacy</a><a href="https://devuyanmasin.vercel.app/" data-tr="Diğer oyunumuz: Dev Uyanmasın!" data-en="Our other game: Don't Wake the Giant!">Our other game: Don't Wake the Giant!</a></nav></div></footer>
+<script src="/js/matter.min.js"></script>
+<script src="/js/soz.js"></script>
+<script src="/js/draw.js"></script>
+<script src="/js/game.js"></script>
+<script src="/js/site.js"></script>
+</body>
+</html>

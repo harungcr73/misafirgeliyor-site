@@ -176,9 +176,9 @@
     wake() { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; ac = new A(); master = ac.createGain(); master.connect(ac.destination); an = ac.createAnalyser(); an.fftSize = 512; an.connect(master); data = new Uint8Array(512); } if (ac.state === "suspended") ac.resume(); master.gain.value = S.on ? 1 : 0; },
     mute(m) { S.on = !m; if (master) master.gain.value = m ? 0 : 1; },
     load(u) { return buf[u] || (buf[u] = fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).catch(() => null)); },
-    async play(name, vol = .6, rate = 1) { if (!ac) return; const b = await S.load(`assets/ses/${name}.mp3`); if (!b) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(master); s.start(); return s; },
+    async play(name, vol = .6, rate = 1) { if (!ac) return; const b = await S.load(`/assets/ses/${name}.mp3`); if (!b) return; const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol; s.connect(g).connect(master); s.start(); return s; },
     /* süreyi saniye olarak verir */
-    async say(kisi, key) { if (!ac) return 0; const b = await S.load(`assets/vo/${kisi}_${key}.mp3`); if (!b) return 0; S.hush(); voice = ac.createBufferSource(); voice.buffer = b; voice.connect(an); voice.start(); return b.duration; },
+    async say(kisi, key) { if (!ac) return 0; const b = await S.load(`/assets/vo/${kisi}_${key}.mp3`); if (!b) return 0; S.hush(); voice = ac.createBufferSource(); voice.buffer = b; voice.connect(an); voice.start(); return b.duration; },
     hush() { try { voice && voice.stop(); } catch {} voice = null; },
     mouth() { if (!an || !S.on) return 0; an.getByteTimeDomainData(data); let m = 0; for (const v of data) m = Math.max(m, Math.abs(v - 128)); return Math.min(1, m / 70); }
   };
